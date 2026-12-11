@@ -1,7 +1,29 @@
 # Automação Fechamento de Vaga → Tiflux
 
-Ao chegar um e-mail com assunto contendo "Fechamento Vaga" na caixa
-monitorada, abre um chamado no Tiflux com os dados do e-mail.
+Antes da automação, cada e-mail de fechamento de vaga exigia a abertura manual de um chamado no Tiflux. A integração em Python lê a caixa pelo Microsoft Graph e abre o chamado com os dados do e-mail. Em produção na Anagê, ela elimina cerca de **10 minutos de trabalho manual por chamado**.
+
+## Exemplo com dados fictícios
+
+**E-mail de entrada**
+
+```text
+Assunto: Fechamento Vaga - Analista de Operações
+
+Fechamos a posição de Analista de Operações com a candidata Marina Exemplo.
+Data de início: 2027-01-11
+```
+
+**Chamado gerado**
+
+```text
+Título: Fechamento de vaga - Analista de Operações - Marina Exemplo
+
+Cargo: Analista de Operações
+Candidato: Marina Exemplo
+Data de início: 2027-01-11
+```
+
+O [parser](email_parser.py) extrai os campos obrigatórios. O [formatador](ticket_builder.py) monta o título e a descrição.
 
 ## Por que os arquivos estão separados assim
 
