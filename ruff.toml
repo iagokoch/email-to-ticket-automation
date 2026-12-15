@@ -1,0 +1,2 @@
+# Mantém o lint compatível com instalações da automação em Python 3.10.
+target-version = "py310"
